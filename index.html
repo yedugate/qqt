@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y-Diet: உணவு, அளவு, நேரம் - மனதின் சமநிலை</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Arima:wght@400;700&family=Noto+Sans+Tamil:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Noto Sans Tamil', sans-serif;
+            line-height: 1.8; /* மொபைலுக்காக சிறிது குறைக்கப்பட்டுள்ளது */
+            color: #34495e;
+            background-color: #fdfefe;
+            margin: 0;
+            padding: 10px; /* மொபைலுக்கான சிறிய பேடிங் */
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px 25px; /* மொபைலுக்கான சிறிய பேடிங் */
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(41, 128, 185, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+        }
+
+        /* --- புதிய பேனர் படத்திற்கான CSS --- */
+        .banner-image {
+            width: 100%; /* அகலத்தை முழுமையாக நிரப்பும் */
+            max-width: 600px; /* ஒரு அதிகபட்ச அகலத்தை நிர்ணயிக்கிறது */
+            height: auto; /* உயரத்தை தானாக சரிசெய்யும் */
+            border-radius: 10px;
+            margin-bottom: 20px;
+            object-fit: cover; /* படத்தை அழகாக வெட்டும் */
+        }
+
+        header h1 {
+            font-family: 'Arima', cursive;
+            font-size: 2.8em;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px; /* மொபைலுக்கான சிறிய பேடிங் */
+            border-radius: 10px;
+            background-color: #f8f9f9;
+            border-left: 6px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+        }
+
+        /* Original Colors */
+        .section-quality { border-color: #27ae60; } /* Green */
+        .section-quantity { border-color: #f39c12; } /* Orange */
+        .section-time { border-color: #8e44ad; } /* Purple */
+
+        /* New Section Colors */
+        .section-smartswap { border-color: #1abc9c; } /* Teal */
+        .section-advocates { border-color: #34495e; } /* Dark Blue */
+
+
+        .section h2 {
+            font-family: 'Arima', cursive;
+            font-size: 2em;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2 .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .section-quality h2 { color: #27ae60; }
+        .section-quantity h2 { color: #f39c12; }
+        .section-time h2 { color: #8e44ad; }
+        .section-smartswap h2 { color: #1abc9c; }
+        .section-advocates h2 { color: #34495e; }
+        
+        .section h3 {
+            font-weight: 600;
+            color: #2980b9;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            text-align: justify;
+            font-size: 1.1em;
+        }
+
+        strong {
+            color: #c0392b;
+            font-weight: 600;
+        }
+
+        ul.swap-list {
+            list-style-type: '➡️';
+            padding-left: 30px;
+        }
+        ul.swap-list li {
+            padding-left: 10px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .conclusion {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #eafaf6, #e4f2fe);
+            border: 2px dashed #3498db;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .conclusion h2 {
+            font-family: 'Arima', cursive;
+            font-size: 2.2em;
+            color: #1a5276;
+            margin-top: 0;
+        }
+
+        .conclusion ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .conclusion li {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #34495e;
+            margin: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #95a5a6;
+            font-size: 0.9em;
+        }
+
+        /* --- புதியது: மொபைல் போன்களுக்கான CSS (Responsive Design) --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px; /* மொபைலில் பக்க இடைவெளியை குறைத்தல் */
+            }
+
+            .container {
+                padding: 15px 20px; /* மொபைலில் உள் இடைவெளியை குறைத்தல் */
+            }
+
+            header h1 {
+                font-size: 2.2em; /* மொபைலில் தலைப்பு எழுத்தை சிறியதாக்குதல் */
+            }
+
+            header p {
+                font-size: 1.1em; /* மொபைலில் துணைத் தலைப்பை சிறியதாக்குதல் */
+            }
+
+            .section h2 {
+                font-size: 1.7em; /* மொபைலில் பிரிவுத் தலைப்புகளை சிறியதாக்குதல் */
+                line-height: 1.4;
+            }
+
+            .section h2 .icon {
+                font-size: 1.2em;
+                margin-right: 10px;
+            }
+
+            p, ul.swap-list li, .section h3 {
+                font-size: 1em; /* மொபைலில் பொதுவான எழுத்து அளவை சரிசெய்தல் */
+                line-height: 1.7;
+            }
+            
+            ul.swap-list {
+                padding-left: 20px; /* மொபைலில் பட்டியலின் உள் தள்ளலை குறைத்தல் */
+            }
+
+            .conclusion h2 {
+                font-size: 1.8em; /* மொபைலில் முடிவுரைத் தலைப்பை சிறியதாக்குதல் */
+            }
+
+            .conclusion li {
+                font-size: 1em; /* மொபைலில் முடிவுரைப் பட்டியலை சிறியதாக்குதல் */
+                margin: 5px 10px;
+            }
+        }
+        /* --- மொபைல் CSS முடிவு --- */
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <img src="banner.png" alt="Y-Diet Banner" class="banner-image">
+
+            <h1>Y-Diet தத்துவம் 🌿</h1>
+            <p>"நல்ல உணவு" என்பதன் உண்மையான அர்த்தம் என்ன?</p>
+        </header>
+
+        <main>
+            <div class="section section-quality">
+                <h2><span class="icon">🍎</span>தரம் (Quality): "நல்லது" என்ற பெயரில் நடக்கும் மன விளையாட்டு</h2>
+                <p>நாம் ஒரு உணவை "ஆரோக்கியமானது" என்று முத்திரை குத்திவிட்டால், அதை அதிகமாகச் சாப்பிடுவதற்கு ஒருவித அனுமதியைக் கொடுத்துவிடுகிறது. இதற்கு <strong>"Health Halo Effect"</strong> என்று பெயர்.</p>
+                <h3>உளவியல் தாக்கம்:</h3>
+                <p>"நான் சாலட் அல்லது பழங்கள்தானே சாப்பிட்டேன்" என்று நினைத்துக்கொண்டு, தேவைக்கு அதிகமாகச் சாப்பிட்டுவிடுவோம். ஆனால், அதன்பிறகு எதிர்பார்த்த பலன் கிடைக்காதபோது, ஒருவித ஏமாற்றம், குழப்பம் மற்றும் <strong>சுய-சந்தேகம் (self-doubt)</strong> ஏற்படுகிறது. "நான் நல்லது செய்தும் ஏன் பலன் இல்லை?" என்ற கேள்வி மன அழுத்தத்தை உருவாக்கி, மீண்டும் தவறான உணவுப் பழக்கங்களுக்கே நம்மைத் தள்ளிவிடும்.</p>
+                
+                <h3>இளைஞர்களுக்கு ஏன் முக்கியம்?</h3>
+                <p>இளம் வயதில், தரமான உணவு மூளையின் வளர்ச்சிக்கும், படிப்பில் கவனம் செலுத்துவதற்கும், நிலையான ஆற்றலுக்கும் (stable energy) உதவுகிறது. பதப்படுத்தப்பட்ட உணவுகள் (Processed Foods) தரும் தற்காலிக ஆற்றல், விரைவில் சோர்வை உண்டாக்கும். "Health Halo" விளைவில் சிக்குவது அவர்களின் மன உறுதியைக் குறைக்கும்.</p>
+            </div>
+
+            <div class="section section-quantity">
+                <h2><span class="icon">⚖️</span>அளவு (Quantity): அதிகமாகச் சாப்பிடுவதால் ஏற்படும் மனச் சோர்வு</h2>
+                <p>அளவுக்கு மிஞ்சினால் அமிர்தமும் நஞ்சு என்பது உடலுக்கு மட்டுமல்ல, மனதிற்கும் பொருந்தும்.</p>
+                <h3>உயிரியல் காரணம்:</h3>
+                <p>நாம் தேவைக்கு அதிகமாகச் சாப்பிடும்போது, நமது செரிமான மண்டலம் அதீத வேலைப்பளுவுக்கு உள்ளாகிறது. உடலின் ஆற்றல் செரிமானத்திற்கே சென்றுவிடுவதால், மூளைக்குச் செல்லும் ஆற்றல் குறைகிறது. இதனால் <strong>மூளை மந்தம் (Brain Fog)</strong>, கவனக்குறைவு மற்றும் ஒருவித சோர்வு ஏற்படுகிறது.</p>
+                <h3>உளவியல் தாக்கம்:</h3>
+                <p>அதிகமாகச் சாப்பிட்ட பிறகு, நம்மில் பலருக்கு ஒருவித <strong>குற்றவுணர்ச்சி (Guilt)</strong> மற்றும் சுயக்கட்டுப்பாட்டை இழந்துவிட்டோமோ என்ற வருத்தம் ஏற்படும். இந்த உணர்வுகள் நமது <strong>சுயமதிப்பைக் (self-esteem)</strong> குறைத்து, மனச்சோர்வுக்கு வழிவகுக்கும்.</p>
+
+                <h3>இளைஞர்களுக்கு ஏன் முக்கியம்?</h3>
+                <p>இளம் வயதினருக்கு அதிக ஆற்றல் தேவைப்பட்டாலும், அளவுக்கு அதிகமாக உண்பது (குறிப்பாக ஜங்க் ஃபுட்) அவர்களை மந்தமாக்கும். இது அவர்களின் படிப்பு மற்றும் செயல்பாடுகளைப் பாதிக்கும். பசியைக் கவனித்து, மனநிறைவுடன் உண்பது (Mindful Eating) குற்றவுணர்ச்சியைக் குறைத்து, சுயமதிப்பை அதிகரிக்கும்.</p>
+            </div>
+
+            <div class="section section-time">
+                <h2><span class="icon">⏰</span>நேரம் (Time): உடலின் உயிரியல் கடிகாரத்துடன் விளையாடுவது</h2>
+                <p>நமது உடலுக்கு <strong>Circadian Rhythm (உயிரியல் கடிகாரம்)</strong> என்று ஒன்று உள்ளது. இதுதான் நாம் எப்போது தூங்க வேண்டும், எப்போது சாப்பிட வேண்டும், எப்போது ஆற்றலுடன் இருக்க வேண்டும் என்பதையெல்லாம் தீர்மானிக்கிறது.</p>
+                <h3>இரவில் அதிகமாக உண்பது:</h3>
+                <p>இரவு நேரம் என்பது உடல் ஓய்வெடுக்கும் நேரம். அப்போது உணவுகளைச் சாப்பிட்டால், செரிமான மண்டலம் இரவு முழுவதும் வேலை செய்ய வேண்டியிருக்கும். இது நமது தூக்கத்தின் தரத்தைப் பாதிக்கும். ஆழமான தூக்கம் இல்லாதபோது, அடுத்த நாள் காலை மன அழுத்தம், பதட்டம், மற்றும் எரிச்சல் ஏற்படும். தூக்கமின்மை, மன அழுத்த ஹார்மோனான <strong>கார்டிசோலை (Cortisol)</strong> அதிகரித்து, மனநிலையை இன்னும் மோசமாக்கும்.</p>
+
+                <h3>இளைஞர்களுக்கு ஏன் முக்கியம்?</h3>
+                <p>சீரான நேரத்தில் உண்பது (குறிப்பாக காலை உணவு) அவர்களின் நாள் முழுவதுமான ஆற்றலை நிர்வகிக்கிறது. இரவில் கண்விழித்துப் படிப்பது அல்லது வீடியோ கேம்ஸ் விளையாடுவது, அதனுடன் சேர்ந்து இரவில் உண்பது (Late-night binging), அவர்களின் தூக்கச் சுழற்சியை (sleep cycle) முற்றிலும் பாதித்து, அடுத்த நாள் கவனக்குறைவையும் மன அழுத்தத்தையும் அதிகரிக்கும்.</p>
+            </div>
+
+            <div class="section section-smartswap">
+                <h2><span class="icon">🔄</span>ஸ்மார்ட் ஸ்வாப்ஸ் (Smart Swaps): புத்திசாலித்தனமான உணவு மாற்றங்கள்</h2>
+                <p>டயட் என்பது பிடித்ததை முற்றிலும் தவிர்ப்பது அல்ல; அதற்குப் பதிலாக ஒரு சிறந்த மாற்று என்ன என்பதைக் கண்டுபிடிப்பது. இதுவே "ஸ்மார்ட் ஸ்வாப்" உத்தி.</p>
+                <h3>சில எளிய மாற்றங்கள்:</h3>
+                <ul class="swap-list">
+                    <li><strong>மாற்றுங்கள்:</strong> வெள்ளை அரிசி, மைதா பிரட், சர்க்கரை கலந்த சீரியல் (Cereal).<br>
+                        <strong>புதியது:</strong> சிறுதானியங்கள் (தினை, சாமை), கைக்குத்தல் அரிசி, முழு கோதுமை பிரட், ஓட்ஸ்.</li>
+                    
+                    <li><strong>மாற்றுங்கள்:</strong> சோடா, குளிர்பானங்கள், பாக்கெட் ஜூஸ்.<br>
+                        <strong>புதியது:</strong> தண்ணீர், மோர், இளநீர், வீட்டில் செய்த காய்கறி/பழச் சாறுகள் (சர்க்கரை இல்லாமல்).</li>
+                    
+                    <li><strong>மாற்றுங்கள்:</strong> உருளைக்கிழங்கு சிப்ஸ், வறுத்த நொறுக்குத்தீனிகள், பிஸ்கட்.<br>
+                        <strong>புதியது:</strong> ஒரு கைப்பிடி பாதாம்/வேர்க்கடலை, சுண்டல், பழங்கள், ஏர்-பிரை (Air-fry) செய்த ஸ்நாக்ஸ்.</li>
+                    
+                    <li><strong>மாற்றுங்கள்:</strong> சர்க்கரை, ஜாம், ஐஸ்கிரீம்.<br>
+                        <strong>புதியது:</strong> தேன் (அளவாக), பேரீச்சை, பழங்களுடன் கலந்த தயிர் (Yogurt).</li>
+                </ul>
+            </div>
+
+            <div class="section section-advocates">
+                <h2><span class="icon">👥</span>Y-Diet யார் யாருக்கு? (Advocates)</h2>
+                <p>Y-Diet தத்துவம் என்பது குறிப்பிட்ட சிலருக்கு மட்டுமல்ல, ஆரோக்கியமான மற்றும் சமநிலையான வாழ்க்கையை விரும்பும் அனைவருக்கும் பொருந்தும். குறிப்பாக:</p>
+                <ul class="swap-list" style="list-style-type: '✅';">
+                    <li>உணவின் தரத்திற்கு (Quality) முக்கியத்துவம் கொடுப்பவர்கள்.</li>
+                    <li>பதப்படுத்தப்பட்ட உணவுகளைக் குறைத்து, முழுமையான உணவுகளை (Whole Foods) தேர்ந்தெடுப்பவர்கள்.</li>
+                    <li>பசிக்காக உண்பதும், மனநிறைவோடு நிறுத்துவதும் (Mindful Eating) தெரிந்தவர்கள்.</li>
+                    <li>உடலின் உயிரியல் கடிகாரத்தோடு (Circadian Rhythm) இணைந்து வாழ முயற்சிப்பவர்கள்.</li>
+                    <li>உணவு என்பது உடலுக்கு மட்டுமல்ல, மனதின் சமநிலைக்கும் அவசியம் என்பதை உணர்ந்தவர்கள்.</li>
+                </ul>
+            </div>
+
+
+            <div class="conclusion">
+                <h2>முடிவாக: Y-Diet ஒரு முழுமையான தத்துவம்</h2>
+                <p>Y-Diet என்பது வெறுமனே "என்ன சாப்பிடுகிறோம்" என்பதைப் பற்றியது மட்டுமல்ல. அது ஒரு முழுமையான சமநிலை.</p>
+                <ul>
+                    <li>✅ தரம் - ஊட்டச்சத்து</li>
+                    <li>✅ அளவு - மனநிறைவு</li>
+                    <li>✅ நேரம் - இயற்கையோடு இணக்கம்</li>
+                </ul>
+                <p>இந்த மூன்றில் ஒன்று தவறினாலும், அது உடலையும் மனதையும் பாதிக்கும். உணவு என்பது உடலுக்கு மட்டுமல்ல, மனதின் சமநிலைக்கும் மிக அவசியம்.</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Generated on October 19, 2025</p>
+        </footer>
+    </div>
+
+</body>
+</html>
